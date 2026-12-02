@@ -15,7 +15,8 @@
       { "directory": "overlay_1_21_9", "min_format": 65, "max_format": 72 },
       { "directory": "overlay_1_21_11", "min_format": 73, "max_format": 83 },
       { "directory": "overlay_26_1", "min_format": 84, "max_format": 86 },
-      { "directory": "overlay_26_2", "min_format": 87, "max_format": 96 }
+      { "directory": "overlay_26_2", "min_format": 87, "max_format": 96 },
+      { "directory": "overlay_26_3", "min_format": 97, "max_format": 101 }
     ]
   }
 }
