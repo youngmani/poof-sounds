@@ -11,13 +11,32 @@ jobs:
       IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/') }}
     steps:
       - uses: actions/checkout@v7
-      - uses: mfinelli/setup-imagemagick@7bcb45380be40873a59cc0d4a457ec9228b6c84c # v8.0.0
+      - run: mkdir temp-imagemagick
+      - uses: actions/cache/restore@v6
+        id: cache-imagemagick
+        with:
+          path: temp-imagemagick
+          key: imagemagick-7.1.2-36
+      - name: Download ImageMagick
+        id: download-imagemagick
+        if: steps.cache-imagemagick.outputs.cache-hit != 'true'
+        run: |
+          cd temp-imagemagick
+          wget -nv -O imagemagick.tar.xz https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36-portable-Q16-HDRI-linux-x64.tar.xz
+          tar -xJf imagemagick.tar.xz --strip-components=1
+          rm imagemagick.tar.xz
         continue-on-error: true
+      # saved separately so a failed download (allowed by continue-on-error) isn't cached
+      - uses: actions/cache/save@v6
+        if: steps.download-imagemagick.outcome == 'success'
+        with:
+          path: temp-imagemagick
+          key: imagemagick-7.1.2-36
       - name: Generate Vibrant Visuals panorama
         run: |
           mkdir -p bedrock/textures/ui
           for i in {0..5}; do
-            magick "assets/minecraft/textures/gui/title/background/panorama_${i}.png" "bedrock/textures/ui/panoramahdr_${i}.hdr"
+            ./temp-imagemagick/bin/magick "assets/minecraft/textures/gui/title/background/panorama_${i}.png" "bedrock/textures/ui/panoramahdr_${i}.hdr"
           done
         continue-on-error: true
       - uses: actions/setup-node@v7
