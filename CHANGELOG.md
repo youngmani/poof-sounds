@@ -8,6 +8,13 @@ title: Changelog
 
 What's new in every version of **poof sounds**!
 
+## [Version 5.8.0](https://github.com/youngmani/poof-sounds/releases/tag/v5.8.0) - 12/08/2026
+
+- (Java Edition only) update resource pack version to be compatible with Minecraft 26.4
+- add panorama for "Deep Freeze" update
+- add a few new sounds
+- fix opacity of a painting texture
+
 ## [Version 5.7.0](https://github.com/youngmani/poof-sounds/releases/tag/v5.7.0) - 09/19/2026
 
 - (Java Edition only) update resource pack version to be compatible with Minecraft 26.3
