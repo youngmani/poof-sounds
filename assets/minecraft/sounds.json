@@ -1279,8 +1279,8 @@
   "entity.player.hurt_freeze": {
     "replace": true,
     "sounds": [
-      { "name": "poof-sounds:mono/freeze1_alt", "weight": 3 },
-      { "name": "poof-sounds:mono/freeze1", "weight": 2 },
+      { "name": "poof-sounds:mono/freeze1_alt", "weight": 4 },
+      { "name": "poof-sounds:mono/freeze1" },
       { "name": "poof-sounds:mono/freeze2", "weight": 5 },
       { "name": "poof-sounds:mono/freeze3", "weight": 5 },
       { "name": "poof-sounds:mono/freeze4", "weight": 5 },
