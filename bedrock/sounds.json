@@ -9,36 +9,8 @@
   },
   "entity_sounds": {
     "entities": {
-      "cod": { "events": { "death": "mob.fish.hurt" } },
-      "creeper": {
-        "events": {
-          "fuse": {
-            "pitch": 0.5,
-            "sound": "poofsounds.creeper.sss",
-            "volume": 1.0
-          }
-        }
-      },
-      "parrot": {
-        "events": {
-          "imitate.creeper": {
-            "pitch": 0.9,
-            "sound": "poofsounds.creeper.sss",
-            "volume": 0.6
-          }
-        }
-      },
-      "pufferfish": { "events": { "death": "mob.fish.hurt" } },
-      "salmon": { "events": { "death": "mob.fish.hurt" } },
-      "tropicalfish": { "events": { "death": "mob.fish.hurt" } }
-    }
-  },
-  "individual_event_sounds": {
-    "events": {
-      "armor.equip_elytra": {
-        "pitch": 1.0,
-        "sound": "poofsounds.equip_elytra",
-        "volume": 1.0
+      "player": {
+        "events": { "swim": { "pitch": [0.6, 1.4], "sound": "random.swim" } }
       }
     }
   }

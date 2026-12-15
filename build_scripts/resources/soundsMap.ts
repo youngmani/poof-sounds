@@ -47,12 +47,15 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'block.end_gateway.spawn': [/* no bedrock equivalent */],
   'block.end_portal.spawn': { name: 'block.end_portal.spawn' },
   'block.ender_chest.open': { name: 'random.enderchestopen' },
-  'block.mud.fall': {
-    adjustments: { volume: 1.33, pitch: 0.75 },
-    name: 'block.mud.fall',
-  },
+  'block.mud.fall': [
+    { adjustments: { volume: 1.33, pitch: 0.75 }, name: 'block.mud.fall' },
+    { adjustments: { volume: 1.33, pitch: 0.75 }, name: 'block.mud.land' },
+  ],
   'block.mud.hit': { adjustments: { volume: 1.33 }, name: 'block.mud.hit' },
-  'block.mud.step': { adjustments: { volume: 1.33 }, name: 'block.mud.step' },
+  'block.mud.step': [
+    { adjustments: { volume: 1.33 }, name: 'block.mud.step' },
+    { adjustments: { volume: 1.33 }, name: 'block.mud.jump' },
+  ],
   'block.nether_wood_door.close': { name: 'close.nether_wood_door' },
   'block.nether_wood_door.open': { name: 'open.nether_wood_door' },
   'block.note_block.bass': { name: 'note.bass' },
@@ -63,7 +66,7 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'block.note_block.snare': { name: 'note.snare' },
   'block.pointed_dripstone.drip_lava': { name: 'drip.lava.pointed_dripstone' },
   'block.pointed_dripstone.drip_lava_into_cauldron': {
-    name: 'cauldron_drip.lava.pointed_dripstone	',
+    name: 'cauldron_drip.lava.pointed_dripstone',
   },
   'block.pointed_dripstone.drip_water': {
     name: 'drip.water.pointed_dripstone',
@@ -90,9 +93,18 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
     adjustments: { pitch: 2 },
     name: 'mob.baby_horse.ambient',
   },
-  'entity.baby_pig.ambient': { name: 'mob.baby_pig.ambient' },
-  'entity.baby_pig.hurt': { name: 'mob.baby_pig.hurt' },
-  'entity.baby_wolf.ambient': { name: 'mob.baby_wolf.bark' },
+  'entity.baby_pig.ambient': {
+    adjustments: { pitch: 2, volume: 2 },
+    name: 'mob.baby_pig.ambient',
+  },
+  'entity.baby_pig.hurt': {
+    adjustments: { pitch: 2 },
+    name: 'mob.baby_pig.hurt',
+  },
+  'entity.baby_wolf.ambient': {
+    adjustments: { pitch: 2 },
+    name: 'mob.baby_wolf.bark',
+  },
   'entity.baby_wolf.growl': { name: 'mob.baby_wolf.growl' },
   'entity.blaze.shoot': { name: 'mob.blaze.shoot' },
   'entity.bogged.ambient': { name: 'mob.bogged.ambient' },
@@ -110,11 +122,9 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'entity.cow.milk': { name: 'mob.cow.milk' },
   'entity.creaking.ambient': { name: 'mob.creaking.ambient' },
   'entity.creeper.primed': [
-    {
-      /* prevent conflict with random.fuse which is used for tnt */
-      name: 'poofsounds.creeper.sss',
-      propOverrides: { category: 'block' },
-    },
+    { name: 'mob.creeper.fuse' },
+    /* parrot imitation, played at pitch 1.8 */
+    { adjustments: { pitch: 0.5 }, name: 'imitate.fuse' },
     { adjustments: { pitch: 0.5 * 1.2 }, name: 'note.creeper' },
   ],
   'entity.dolphin.splash': { name: 'mob.dolphin.splash' },
@@ -128,6 +138,7 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'entity.enderman.stare': { name: 'mob.endermen.stare' },
   'entity.evoker_fangs.attack': { name: 'mob.evocation_fangs.attack' },
   'entity.fishing_bobber.splash': [
+    { name: 'mob.fishing_bobber.splash' },
     {
       /* only usage in java, but reused in bedrock */
       name: 'random.splash',
@@ -182,7 +193,7 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'entity.llama.angry': { name: 'mob.llama.angry' },
   'entity.mooshroom.milk': [/* mapped to mob.mooshroom.suspicious_milk */],
   'entity.mooshroom.suspicious_milk': { name: 'mob.mooshroom.suspicious_milk' },
-  'entity.mule.ambient': [/* bedrock uses donkey sounds for mule */],
+  'entity.mule.ambient': { name: 'mob.horse.mule.idle' },
   'entity.ocelot.ambient': { name: 'mob.ocelot.idle' },
   'entity.panda.sneeze': { name: 'mob.panda.sneeze' },
   'entity.parched.ambient': { name: 'mob.parched.ambient' },
@@ -193,7 +204,7 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'entity.pig_mini.ambient': { name: 'mob.mini_pig.say' },
   'entity.pig_mini.hurt': { name: 'mob.mini_pig.hurt' },
   'entity.pig.ambient': { name: 'mob.pig.say' },
-  'entity.pig.hurt': [/* uses mob.pig.say */],
+  'entity.pig.hurt': { name: 'mob.pig.hurt' },
   'entity.piglin_brute.ambient': { name: 'mob.piglin_brute.ambient' },
   'entity.piglin.ambient': [
     { name: 'mob.piglin.ambient' },
@@ -214,8 +225,8 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'entity.player.splash': [/* uses entity.generic.splash */],
   'entity.player.splash.high_speed': [/* no bedrock equivalent */],
   'entity.sheep.ambient': { name: 'mob.sheep.say' },
-  'entity.sheep.death': [/* uses mob.sheep.say */],
-  'entity.sheep.hurt': [/* uses mob.sheep.say */],
+  'entity.sheep.death': { name: 'mob.sheep.death' },
+  'entity.sheep.hurt': { name: 'mob.sheep.hurt' },
   'entity.shulker.ambient': { name: 'mob.shulker.ambient' },
   'entity.skeleton.ambient': [
     { name: 'mob.skeleton.say' },
@@ -241,7 +252,7 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'entity.villager.hurt': { name: 'mob.villager.hit' },
   'entity.villager.no': { name: 'mob.villager.no' },
   'entity.villager.trade': { name: 'mob.villager.haggle' },
-  'entity.villager.work_toolsmith': [/* uses smithing_table.use */],
+  'entity.villager.work_toolsmith': { name: 'mob.villager.work_toolsmith' },
   'entity.villager.yes': { name: 'mob.villager.yes' },
   'entity.vindicator.ambient': { name: 'mob.vindicator.idle' },
   'entity.vindicator.death': { name: 'mob.vindicator.death' },
@@ -281,11 +292,7 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   'entity.zombified_piglin.hurt': { name: 'mob.zombiepig.zpighurt' },
   'event.mob_effect.bad_omen': { name: 'apply_effect.bad_omen' },
   'item.armor.equip_diamond': { name: 'armor.equip_diamond' },
-  'item.armor.equip_elytra': {
-    /* prevent mapping to regular leather armor */
-    name: 'poofsounds.equip_elytra',
-    propOverrides: { category: 'player' },
-  },
+  'item.armor.equip_elytra': { name: 'armor.equip_elytra' },
   'item.armor.equip_netherite': {
     name: 'armor.equip_netherite',
     adjustments: { volume: 1.25 },
@@ -296,7 +303,7 @@ const soundsMap: Record<string, SoundMapping_t | SoundMapping_t[]> = {
   ],
   'item.bundle.insert': { name: 'bundle.insert' },
   'item.elytra.flying': { name: 'elytra.loop' },
-  'item.firecharge.use': [/* no bedrock equivalent */],
+  'item.firecharge.use': { name: 'item.firecharge.use' },
   'item.flintandsteel.use': { name: 'fire.ignite' },
   'item.shield.block': { name: 'item.shield.block' },
   'item.shield.break': [/* uses random.break */],
