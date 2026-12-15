@@ -8,6 +8,11 @@ title: Changelog
 
 What's new in every version of **poof sounds**!
 
+## [Version 5.8.1](https://github.com/youngmani/poof-sounds/releases/tag/v5.8.1) - 12/14/2026
+
+- slightly adjust weight of a sound
+- (Bedrock Edition only) improve sound mappings for version 26.70
+
 ## [Version 5.8.0](https://github.com/youngmani/poof-sounds/releases/tag/v5.8.0) - 12/08/2026
 
 - (Java Edition only) update resource pack version to be compatible with Minecraft 26.4
